@@ -3,6 +3,7 @@ from pathlib import Path
 from django.utils.translation import gettext_lazy as _
 from dotenv import load_dotenv
 from core.settings.jazzmin import JAZZMIN_SETTINGS
+from datetime import timedelta
 
 load_dotenv()
 
@@ -179,4 +180,16 @@ CKEDITOR_5_CONFIGS = {
     'minimal': {
         'toolbar': ['bold', 'italic', 'link'],
     },
+}
+
+AUTH_USER_MODEL = "testapp.CustomUser"
+
+
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=15),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
+    'ROTATE_REFRESH_TOKENS': False,
+    'BLACKLIST_AFTER_ROTATION': True,
+    'UPDATE_LAST_LOGIN': False,
 }
