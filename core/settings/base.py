@@ -41,6 +41,7 @@ LIBRARY_APPS = [
     'django_ckeditor_5',
     'modeltranslation',
     "corsheaders",
+    'rest_framework_simplejwt.token_blacklist'
 ]
 
 INSTALLED_APPS = [
@@ -184,7 +185,11 @@ CKEDITOR_5_CONFIGS = {
 
 AUTH_USER_MODEL = "testapp.CustomUser"
 
-
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
+}
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=15),

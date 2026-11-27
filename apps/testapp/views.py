@@ -21,7 +21,7 @@ class LogoutView(APIView):
             token = RefreshToken(refresh_token)
             token.blacklist()
             
-            return Response({"detail": "Успешный выход из системы."},status=status.HTTP_200_NO_CONTENT)
+            return Response({"detail": "Успешный выход из системы."},status=status.HTTP_200_OK)
         except Exception as e:
             return Response({"error": "Недействительный или просроченный токен."},status=status.HTTP_400_BAD_REQUEST)
 
